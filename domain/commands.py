@@ -1,5 +1,5 @@
 """Connect authenticated command names to the service's domain operations."""
-from domain import racks, custody, counts, segments, locate
+from domain import racks, custody, counts, segments, locate, sampling
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -30,6 +30,8 @@ OPERATIONS = {
     'archive-locator-report': (locate.report, TEAM),
     'archive-locator-generation': (locate.by_generation, TEAM),
     'debug-box-location-version': (locate.compare_position, TEAM),
+    'open-sampling-order': (sampling.open_order, TEAM),
+    'inspect-sampling-order': (sampling.inspect, ALL),
 }
 
 NO_REPLAY = frozenset(['apply-slot-seal',
@@ -54,4 +56,6 @@ NO_REPLAY = frozenset(['apply-slot-seal',
  'find-archive-box',
  'archive-locator-report',
  'archive-locator-generation',
- 'debug-box-location-version'])
+ 'debug-box-location-version',
+ 'open-sampling-order',
+ 'inspect-sampling-order'])

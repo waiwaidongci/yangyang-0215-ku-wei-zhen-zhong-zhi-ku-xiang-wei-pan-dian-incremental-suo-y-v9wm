@@ -39,6 +39,7 @@ domain/             业务命令、状态和决策
 │  ├─ counts.py  盘点扫描和差异复核
 │  ├─ segments.py  箱位增量索引与发布世代
 │  ├─ locate.py  箱位检索与线上缺口
+│  ├─ sampling.py  双箱取样单与圈选快照
 fixtures/           开班记录和逐步演示请求
 tests/              各模块业务规则和持久化回归测试
 docs/               界面契约、业务运维及恢复说明

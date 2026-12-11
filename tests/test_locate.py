@@ -1,5 +1,5 @@
 """箱位检索与线上缺口 business behavior."""
-from tests.support import ServiceCase
+from tests.support import ServiceCase, fill_millet
 
 
 class LocateTests(ServiceCase):
@@ -106,4 +106,28 @@ class LocateTests(ServiceCase):
             'viewer',
         )
         self.subset(response, {'state': 'no_match', 'matches': []})
+
+    def test_room_query_survives_hundred_same_tag_boxes_elsewhere(self):
+        fill_millet(self)
+        response = self.call(
+            'find-archive-box',
+            {'query': 'millet', 'room': 'west', 'at': 220},
+            'viewer',
+        )
+        self.subset(response, {'state': 'located', 'generation': 3})
+        self.assertEqual(
+            {match['box'] for match in response['matches']},
+            {'MX-01', 'MX-02', 'MX-03'},
+        )
+
+    def test_other_room_still_sees_its_own_boxes(self):
+        fill_millet(self)
+        response = self.call(
+            'find-archive-box',
+            {'query': 'millet', 'room': 'east', 'at': 220},
+            'viewer',
+        )
+        self.subset(response, {'state': 'located', 'generation': 3})
+        self.assertEqual(len(response['matches']), 8)
+        self.assertTrue(all(match['room'] == 'east' for match in response['matches']))
 

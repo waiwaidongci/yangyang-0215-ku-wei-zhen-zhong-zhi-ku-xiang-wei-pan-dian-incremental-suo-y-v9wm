@@ -17,10 +17,12 @@ def query_options(body):
 
 def candidates(conn,version,query):
     placeholders=",".join("?" for _ in query)
+    # Never cap here: room, staleness and seal filters run on the candidates below,
+    # so an early limit can discard every box the caller is actually allowed to see.
     sql=(
         "SELECT box,sum(weight) AS score,count(*) AS terms FROM archive_postings "
         f"WHERE generation=? AND token IN ({placeholders}) GROUP BY box HAVING count(*)=? "
-        "ORDER BY score DESC,box LIMIT 100"
+        "ORDER BY score DESC,box"
     )
     return conn.execute(sql,(version,*query,len(query))).fetchall()
 
