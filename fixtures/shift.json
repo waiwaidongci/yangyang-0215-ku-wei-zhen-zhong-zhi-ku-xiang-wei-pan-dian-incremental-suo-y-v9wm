@@ -1,0 +1,164 @@
+[
+  {
+    "command": "find-archive-box",
+    "body": {
+      "accession": "catalog-001",
+      "at": 104
+    },
+    "expect": {
+      "state": "located",
+      "generation": 1,
+      "matches": [
+        {
+          "slot": "CA-A1"
+        }
+      ]
+    },
+    "role": "viewer",
+    "capture": "02-original-location",
+    "status": 200
+  },
+  {
+    "command": "start-rack-count",
+    "body": {
+      "count": "c1",
+      "slot": "CA-A1",
+      "at": 105
+    },
+    "expect": {
+      "state": "scanning",
+      "custody_sequence": 2
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "scan-archive-label",
+    "body": {
+      "count": "c1",
+      "box": "???",
+      "at": 106
+    },
+    "expect": {
+      "state": "needs_rescan"
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "move-box-custody",
+    "body": {
+      "box": "BX-301",
+      "origin": "CA-A1",
+      "destination": "CA-B3",
+      "expected": 1,
+      "at": 110,
+      "waybill": "X12"
+    },
+    "expect": {
+      "version": 2,
+      "slot": "CA-B3"
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "find-archive-box",
+    "body": {
+      "accession": "catalog-001",
+      "at": 111
+    },
+    "expect": {
+      "state": "waiting_for_index",
+      "matches": []
+    },
+    "role": "viewer",
+    "capture": "03-stale-pointer-blocked",
+    "status": 200
+  },
+  {
+    "command": "sign-archive-count",
+    "body": {
+      "count": "c1",
+      "at": 111
+    },
+    "expect": {
+      "state": "needs_review",
+      "issues": [
+        {
+          "box": "BX-301",
+          "issue": "moved_after_start"
+        }
+      ]
+    },
+    "role": "admin",
+    "capture": "04-count-discrepancy",
+    "status": 200
+  },
+  {
+    "command": "stage-archive-locations",
+    "body": {
+      "expected": 1,
+      "at": 112
+    },
+    "expect": {
+      "generation": 2,
+      "watermark": 3
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "publish-archive-locations",
+    "body": {
+      "generation": 2,
+      "expected": 1,
+      "at": 113
+    },
+    "expect": {
+      "error": "forbidden"
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 403
+  },
+  {
+    "command": "publish-archive-locations",
+    "body": {
+      "generation": 2,
+      "expected": 1,
+      "at": 113
+    },
+    "expect": {
+      "generation": 2,
+      "state": "published"
+    },
+    "role": "admin",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "find-archive-box",
+    "body": {
+      "accession": "catalog-001",
+      "at": 114
+    },
+    "expect": {
+      "state": "located",
+      "generation": 2,
+      "matches": [
+        {
+          "slot": "CA-B3",
+          "box_version": 2
+        }
+      ]
+    },
+    "role": "viewer",
+    "capture": "05-new-position",
+    "status": 200
+  }
+]

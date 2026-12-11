@@ -1,0 +1,68 @@
+[
+  {
+    "command": "register-archive-slot",
+    "body": {
+      "slot": "CA-A1",
+      "cabinet": "CA",
+      "room": "west",
+      "capacity": 2
+    }
+  },
+  {
+    "command": "register-archive-slot",
+    "body": {
+      "slot": "CA-B3",
+      "cabinet": "CA",
+      "room": "west",
+      "capacity": 2
+    }
+  },
+  {
+    "command": "register-archive-slot",
+    "body": {
+      "slot": "CB-C1",
+      "cabinet": "CB",
+      "room": "west",
+      "capacity": 1
+    }
+  },
+  {
+    "command": "accept-archive-box",
+    "body": {
+      "box": "BX-301",
+      "accession": "catalog-001",
+      "collection": "Blue Seal inventory",
+      "label": "Loan return archive box",
+      "slot": "CA-A1",
+      "at": 91,
+      "waybill": "arrival-419"
+    }
+  },
+  {
+    "command": "accept-archive-box",
+    "body": {
+      "box": "BX-302",
+      "accession": "catalog-002",
+      "collection": "Maple registry",
+      "label": "Unsorted label sleeve box",
+      "slot": "CB-C1",
+      "at": 92,
+      "waybill": "arrival-421"
+    }
+  },
+  {
+    "command": "stage-archive-locations",
+    "body": {
+      "expected": 0,
+      "at": 95
+    }
+  },
+  {
+    "command": "publish-archive-locations",
+    "body": {
+      "generation": 1,
+      "expected": 0,
+      "at": 100
+    }
+  }
+]
